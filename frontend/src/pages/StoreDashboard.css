@@ -1,0 +1,54 @@
+/* Everything here starts with .dashboard so it does not change the login page */
+.dashboard {
+  --green: #5f7f58;
+  --green-dark: #3f5a3a;
+  --border: #e6e2d8;
+  --muted: #7b8276;
+  --red: #c94b4b;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.dashboard .page-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+.dashboard .page-head h2 { margin: 0; }
+.dashboard .muted { color: var(--muted); margin: 4px 0; }
+
+.dashboard .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.dashboard .bag { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.dashboard .bag h3 { margin: 0; }
+.dashboard .bag-meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+.dashboard .price { color: var(--green); font-weight: 700; }
+.dashboard .old-price { text-decoration: line-through; color: var(--red); }
+.dashboard .bag-actions { display: flex; gap: 8px; }
+
+.dashboard .btn-primary,
+.dashboard .btn-secondary { padding: 10px 18px; border-radius: 10px; font-size: 1rem; cursor: pointer; border: 1px solid var(--green); }
+.dashboard .btn-primary { background: var(--green); color: #fff; }
+.dashboard .btn-secondary { background: #fff; color: #222; border-color: var(--border); }
+.dashboard .icon-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.dashboard .edit-btn { height: 38px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 1rem; color: #000; }
+.dashboard .icon-btn.danger { color: var(--red); background: #fdf0f0; }
+
+.dashboard label { display: block; margin: 12px 0 4px; font-size: 0.9rem; font-weight: 600; }
+.dashboard input,
+.dashboard select { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; }
+.dashboard .row { display: flex; gap: 12px; }
+.dashboard .row > div { flex: 1; }
+.dashboard .error { color: var(--red); margin: 12px 0 0; }
+.dashboard .form-card { max-width: 480px; }
+.dashboard .form-card .btn-primary { margin-top: 16px; }
+
+.dashboard .overlay { position: fixed; inset: 0; background: rgba(40, 45, 38, 0.5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+.dashboard .modal { background: #fff; border-radius: 16px; padding: 24px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; }
+.dashboard .modal h2 { margin: 0; }
+.dashboard .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+.dashboard .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 22px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); z-index: 20; }
+
+/* phone layout */
+@media (max-width: 700px) {
+  .dashboard .page-head { flex-direction: column; align-items: flex-start; }
+  .dashboard .row { flex-direction: column; gap: 0; }
+  .dashboard .bag { flex-direction: column; align-items: flex-start; }
+}
