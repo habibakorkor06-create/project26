@@ -4,6 +4,7 @@ import Register from './pages/Register';
 import StoreDashboard from './pages/StoreDashboard';
 import ProtectedRoute from './ProtectedRoute';
 import { useAuth } from './AuthContext';
+import BrowseBags from './pages/BrowseBags';
 
 function Header() {
   const { user, logout } = useAuth();
@@ -35,10 +36,8 @@ export default function App() {
         <Route
           path="/browse"
           element={
-            <ProtectedRoute role="customer">
-              <div className="container">
-                <h2>Customer browse page</h2>
-              </div>
+                        <ProtectedRoute role="customer">
+              <BrowseBags />
             </ProtectedRoute>
           }
         />

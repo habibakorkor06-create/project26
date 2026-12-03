@@ -1,6 +1,29 @@
 const Bag = require('../models/Bag');
 const Store = require('../models/Store');
 
+// Customers: list bags that can still be reserved, optionally filtered by store category
+exports.getAvailableBags = async (req, res) => {
+  try {
+    const { category } = req.query;
+    const filter = {
+      quantityAvailable: { $gt: 0 },
+      pickupEnd: { $gt: new Date() },
+    };
+
+    if (category && category !== 'all') {
+      const stores = await Store.find({ category }).select('_id');
+      filter.store = { $in: stores.map((s) => s._id) };
+    }
+
+    const bags = await Bag.find(filter)
+      .populate('store', 'name address category description')
+      .sort({ pickupStart: 1 });
+    res.json(bags);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
 // Get all bags of my store
 exports.getMyBags = async (req, res) => {
   try {
