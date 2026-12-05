@@ -1,0 +1,36 @@
+.store-orders {
+  margin-top: 32px;
+}
+
+.store-orders-error {
+  color: #b00020;
+}
+
+.store-order {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.store-order h3 {
+  margin: 0 0 6px;
+}
+
+.store-order-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.so-status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+}
+
+.so-reserved { background: #fff3cd; color: #7a5b00; }
+.so-collected { background: #d4edda; color: #1e6b32; }
+.so-cancelled { background: #f8d7da; color: #8a1c28; }

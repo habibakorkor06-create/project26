@@ -1,10 +1,11 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, Link } from 'react-router-dom';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import StoreDashboard from './pages/StoreDashboard';
 import ProtectedRoute from './ProtectedRoute';
 import { useAuth } from './AuthContext';
 import BrowseBags from './pages/BrowseBags';
+import MyOrders from './pages/MyOrders';
 
 function Header() {
   const { user, logout } = useAuth();
@@ -13,6 +14,12 @@ function Header() {
     <header className="app-header">
       <span className="brand">Waffra</span>
       <span className="hello">Hello, {user.name}</span>
+            {user.role === 'customer' && (
+        <>
+          <Link to="/browse">Browse</Link>
+          <Link to="/orders">My Orders</Link>
+        </>
+      )}
       <button onClick={logout}>Log out</button>
     </header>
   );
@@ -33,11 +40,19 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-        <Route
+                <Route
           path="/browse"
           element={
                         <ProtectedRoute role="customer">
               <BrowseBags />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/orders"
+          element={
+            <ProtectedRoute role="customer">
+              <MyOrders />
             </ProtectedRoute>
           }
         />

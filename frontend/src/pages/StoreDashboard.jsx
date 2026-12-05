@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { API, getHeaders } from '../storeApi';
 import StoreForm from '../components/StoreForm';
 import BagFormModal from '../components/BagFormModal';
+import StoreOrders from '../components/StoreOrders';
 import './StoreDashboard.css';
 
 // Shows a date like "12/2/2026, 3:15 PM" (date and time, no seconds)
@@ -97,6 +98,7 @@ export default function StoreDashboard() {
               </div>
             </div>
           ))}
+          <StoreOrders />
         </>
       )}
 
