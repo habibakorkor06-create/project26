@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { API, getHeaders } from '../storeApi';
 import './BrowseBags.css';
 
@@ -109,6 +110,11 @@ export default function BrowseBags() {
             <p className="browse-store">
               {bag.store?.name} · {bag.store?.address}
             </p>
+            {bag.store?._id && (
+              <p>
+                <Link to={`/stores/${bag.store._id}`}>See reviews</Link>
+              </p>
+            )}
             {bag.description && <p className="browse-muted">{bag.description}</p>}
 
             <div className="browse-price">

@@ -6,6 +6,7 @@ import ProtectedRoute from './ProtectedRoute';
 import { useAuth } from './AuthContext';
 import BrowseBags from './pages/BrowseBags';
 import MyOrders from './pages/MyOrders';
+import StorePage from './pages/StorePage';
 
 function Header() {
   const { user, logout } = useAuth();
@@ -14,7 +15,7 @@ function Header() {
     <header className="app-header">
       <span className="brand">Waffra</span>
       <span className="hello">Hello, {user.name}</span>
-            {user.role === 'customer' && (
+      {user.role === 'customer' && (
         <>
           <Link to="/browse">Browse</Link>
           <Link to="/orders">My Orders</Link>
@@ -40,10 +41,10 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-                <Route
+        <Route
           path="/browse"
           element={
-                        <ProtectedRoute role="customer">
+            <ProtectedRoute role="customer">
               <BrowseBags />
             </ProtectedRoute>
           }
@@ -53,6 +54,14 @@ export default function App() {
           element={
             <ProtectedRoute role="customer">
               <MyOrders />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/stores/:storeId"
+          element={
+            <ProtectedRoute role="customer">
+              <StorePage />
             </ProtectedRoute>
           }
         />
